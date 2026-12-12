@@ -1532,3 +1532,217 @@
     transform: translateY(0) scale(1) !important;
     pointer-events: auto !important;
 }
+
+
+/* ==========================================================================
+   Viewer 3D no modal de Projetos Pessoais (home) — abaixo do carrossel
+   Reaproveita os tokens do viewer do single-projeto; layout em split.
+   ========================================================================== */
+.pessoal-3d-section {
+    margin: 0 0 22px;
+    padding: 18px 18px 20px;
+    border-radius: 20px;
+}
+
+.pessoal-3d-section[hidden] { display: none !important; }
+
+.pessoal-3d-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin-bottom: 14px;
+}
+
+.p3d-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-brand-accent, #a855f7);
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.18);
+    flex-shrink: 0;
+}
+
+.pessoal-3d-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 18px;
+    align-items: stretch;
+}
+
+#pessoal-3d-stage {
+    height: clamp(300px, 42vh, 440px);
+}
+
+.pessoal-3d-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+}
+
+.pessoal-3d-title-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 15px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.025);
+    min-height: 0;
+}
+
+.pessoal-3d-title {
+    font-family: var(--font-display);
+    font-size: 0.98rem;
+    line-height: 1.25;
+    color: var(--color-text-primary);
+}
+
+.pessoal-3d-desc {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--color-text-secondary, rgba(255, 255, 255, 0.72));
+    max-height: 158px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.pessoal-3d-desc p + p { margin-top: 8px; }
+
+/* Botões de controle do viewer (wireframe / auto-girar / reset) */
+.pessoal-3d-sidebar .project-3d-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.p3d-ctrl-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--color-text-secondary, rgba(255, 255, 255, 0.72));
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.p3d-ctrl-btn:hover {
+    border-color: rgba(168, 85, 247, 0.45);
+    background: rgba(168, 85, 247, 0.1);
+    color: #fff;
+}
+
+.p3d-ctrl-btn.is-active {
+    border-color: var(--color-brand-primary, #a855f7);
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(59, 130, 246, 0.14));
+    color: #fff;
+    box-shadow: 0 8px 20px -12px rgba(168, 85, 247, 0.7);
+}
+
+.p3d-ctrl-btn svg { flex-shrink: 0; }
+
+/* Roster (lista de modelos) dentro do modal */
+.pessoal-3d-sidebar .project-3d-roster-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 0;
+}
+
+.pessoal-3d-sidebar .project-3d-roster {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    overflow-y: auto;
+    max-height: 250px;
+    padding-right: 4px;
+}
+
+.p3d-roster-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    padding: 11px 13px;
+    border-radius: 13px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: rgba(255, 255, 255, 0.03);
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.p3d-roster-btn:hover {
+    transform: translateX(3px);
+    border-color: rgba(168, 85, 247, 0.45);
+    background: rgba(168, 85, 247, 0.09);
+}
+
+.p3d-roster-btn.is-active {
+    border-color: var(--color-brand-primary, #a855f7);
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.18), rgba(59, 130, 246, 0.12));
+    box-shadow: 0 10px 24px -14px rgba(168, 85, 247, 0.65);
+}
+
+.p3d-roster-btn:focus-visible {
+    outline: 2px solid var(--color-brand-accent, #a855f7);
+    outline-offset: 2px;
+}
+
+.p3d-roster-idx {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--color-text-muted);
+}
+
+.p3d-roster-btn.is-active .p3d-roster-idx { color: var(--color-brand-accent, #a855f7); }
+
+.p3d-roster-name {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    color: var(--color-text-primary);
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.p3d-roster-ext {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 3px 7px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--color-text-muted);
+}
+
+.p3d-roster-btn.is-active .p3d-roster-ext {
+    border-color: rgba(168, 85, 247, 0.5);
+    color: var(--color-brand-accent, #a855f7);
+}
+
+/* Responsivo: empilha palco e sidebar no modal */
+@media (max-width: 900px) {
+    .pessoal-3d-split { grid-template-columns: minmax(0, 1fr); }
+    #pessoal-3d-stage { height: clamp(260px, 36vh, 340px); }
+    .pessoal-3d-sidebar .project-3d-roster { max-height: 200px; }
+}

@@ -244,6 +244,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 curMedia = Array.isArray(item.media) ? item.media : [];
                 renderPersonalSlide(0);
 
+                // Viewer 3D abaixo do carrossel (só quando o projeto tem objetos 3D cadastrados).
+                p3dSetup(Array.isArray(item.modelos_3d) ? item.modelos_3d : []);
+
                 // Apenas Período e Tags clicáveis (sem duplicação de Ferramentas)
                 let metaHtml = '';
                 if (item.periodo) metaHtml += `<div class="meta-item"><dt>Período</dt><dd>${item.periodo}</dd></div>`;
@@ -276,10 +279,114 @@ document.addEventListener('DOMContentLoaded', () => {
         pModal.querySelector('.js-pessoal-prev')?.addEventListener('click', () => renderPersonalSlide(curIdx - 1));
         pModal.querySelector('.js-pessoal-next')?.addEventListener('click', () => renderPersonalSlide(curIdx + 1));
 
+        // --- Viewer 3D no modal (Projetos Pessoais com objetos 3D cadastrados) ---
+        const p3dSection   = document.getElementById('pessoal-3d-section');
+        const p3dStage     = document.getElementById('pessoal-3d-stage');
+        const p3dTitleEl   = document.getElementById('pessoal-3d-active-title');
+        const p3dDescEl    = document.getElementById('pessoal-3d-active-desc');
+        const p3dRosterWrap = document.getElementById('pessoal-3d-roster-wrap');
+        const p3dRoster    = document.getElementById('pessoal-3d-roster');
+        const p3dRosterCount = document.getElementById('pessoal-3d-roster-count');
+        const p3dWf        = pModal.querySelector('.js-3d-pessoal-wireframe');
+        const p3dAr        = pModal.querySelector('.js-3d-pessoal-autorotate');
+        const p3dRst       = pModal.querySelector('.js-3d-pessoal-reset');
+        let p3dModels = [];
+        let p3dActive = 0;
+        let p3dViewer = null;
+        let p3dOpenPoll = null;
+
+        function p3dDispose() {
+            if (p3dOpenPoll) { clearTimeout(p3dOpenPoll); p3dOpenPoll = null; }
+            // O viewer reutiliza o canvas do markup: dispose só, sem remover o elemento.
+            const inst = (p3dViewer && typeof p3dViewer.dispose === 'function')
+                ? p3dViewer
+                : (p3dStage && p3dStage.__fuchsViewer);
+            if (inst && typeof inst.dispose === 'function') {
+                try { inst.dispose(); } catch (e) {}
+            }
+            if (p3dStage) p3dStage.__fuchsViewer = null;
+            p3dViewer = null;
+        }
+
+        function p3dLoad(idx) {
+            if (!window.FuchsViewer3D || !p3dStage) return;
+            p3dActive = idx;
+            const item = p3dModels[idx] || p3dModels[0];
+            if (!item) return;
+            if (p3dTitleEl) p3dTitleEl.textContent = item.titulo || 'Modelo 3D Interativo';
+            if (p3dDescEl) p3dDescEl.innerHTML = (item.descricao && item.descricao.trim() !== '')
+                ? item.descricao
+                : '<p>Inspecione a malha em 360° com zoom aproximado.</p>';
+            if (p3dWf && p3dWf.classList) p3dWf.classList.remove('is-active');
+            if (p3dAr && p3dAr.classList) p3dAr.classList.remove('is-active');
+            if (p3dStage.__fuchsViewer) p3dStage.__fuchsViewer.dispose();
+            p3dViewer = window.FuchsViewer3D.mountViewer(p3dStage, item);
+        }
+
+        function p3dRenderRoster() {
+            if (!p3dRoster) return;
+            p3dRoster.innerHTML = '';
+            p3dModels.forEach((m, i) => {
+                const ext = (m.url && m.use_sample !== '1')
+                    ? (m.url.split('?')[0].split('.').pop() || '3D').toUpperCase()
+                    : 'SAMPLE';
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'p3d-roster-btn js-3d-pessoal-select' + (i === p3dActive ? ' is-active' : '');
+                btn.setAttribute('role', 'tab');
+                btn.setAttribute('aria-selected', i === p3dActive ? 'true' : 'false');
+                btn.dataset.p3dIdx = String(i);
+                btn.innerHTML = `<span class="p3d-roster-idx">${String(i + 1).padStart(2, '0')}</span><span class="p3d-roster-name">${(m.titulo || 'Modelo 3D')}</span><span class="p3d-roster-ext">${ext}</span>`;
+                btn.addEventListener('click', () => {
+                    p3dRoster.querySelectorAll('.js-3d-pessoal-select').forEach(b => {
+                        b.classList.toggle('is-active', b === btn);
+                        b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+                    });
+                    p3dLoad(i);
+                });
+                p3dRoster.appendChild(btn);
+            });
+            if (p3dRosterCount) {
+                p3dRosterCount.textContent = `${p3dModels.length} ${p3dModels.length === 1 ? 'modelo' : 'modelos'}`;
+            }
+            if (p3dRosterWrap) p3dRosterWrap.hidden = p3dModels.length < 2;
+        }
+
+        function p3dSetup(models) {
+            p3dDispose();
+            p3dModels = Array.isArray(models)
+                ? models.filter(m => m && (m.url || m.use_sample === '1'))
+                : [];
+            // Roster e estado visual sempre zerados (evita resíduo de projeto anterior).
+            if (p3dRoster) p3dRoster.innerHTML = '';
+            if (p3dWf) p3dWf.classList.remove('is-active');
+            if (p3dAr) p3dAr.classList.remove('is-active');
+            if (p3dRosterWrap) p3dRosterWrap.hidden = true;
+            if (p3dTitleEl) p3dTitleEl.textContent = 'Modelo 3D Interativo';
+            if (p3dDescEl) p3dDescEl.innerHTML = '';
+            p3dActive = 0;
+            if (!p3dSection) return;
+            p3dSection.hidden = p3dModels.length === 0;
+            if (!p3dModels.length) return;
+            p3dRenderRoster();
+            p3dLoad(0);
+        }
+
+        if (p3dWf) p3dWf.addEventListener('click', () => {
+            if (p3dViewer) p3dWf.classList.toggle('is-active', p3dViewer.toggleWireframe());
+        });
+        if (p3dAr) p3dAr.addEventListener('click', () => {
+            if (p3dViewer) p3dAr.classList.toggle('is-active', p3dViewer.toggleAutoRotate());
+        });
+        if (p3dRst) p3dRst.addEventListener('click', () => {
+            if (p3dViewer) p3dViewer.resetCamera();
+        });
+
         const closePessoal = () => {
             pModal.classList.remove('is-open');
             pModal.setAttribute('aria-hidden', 'true');
             pmMedia.innerHTML = '';
+            p3dDispose();
         };
         pModal.querySelectorAll('.js-close-pessoal').forEach(b => b.addEventListener('click', closePessoal));
         document.addEventListener('keydown', e => { if (e.key === 'Escape' && pModal.classList.contains('is-open')) closePessoal(); });

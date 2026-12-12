@@ -9,8 +9,15 @@
 import * as THREE from 'https://esm.sh/three@0.160.0';
 import { OrbitControls } from 'https://esm.sh/three@0.160.0/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'https://esm.sh/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'https://esm.sh/three@0.160.0/examples/jsm/loaders/DRACOLoader.js';
 import { FBXLoader } from 'https://esm.sh/three@0.160.0/examples/jsm/loaders/FBXLoader.js';
 import { OBJLoader } from 'https://esm.sh/three@0.160.0/examples/jsm/loaders/OBJLoader.js';
+
+// Decoder Draco compartilhado — necessário para GLBs comprimidos com KHR_draco_mesh_compression.
+// Criado uma única vez e reutilizado por todos os GLTFLoader (evita múltiplos decoders em memória).
+const dracoLoader = new DRACOLoader();
+dracoLoader.setDecoderPath('https://www.gstatic.com/draco/v1/decoders/');
+dracoLoader.setDecoderConfig({ type: 'js' });
 
 function createHumanoidSample() {
     const group = new THREE.Group();
@@ -81,8 +88,9 @@ function createHumanoidSample() {
 }
 
 async function loadModelByItem(item, onProgress) {
-    const url = (item && item.url && item.use_sample !== '1') ? item.url : 'sample:humanoid';
-    if (!url || url === 'sample:humanoid') {
+    const useSample = item && item.use_sample === '1';
+    const url = (!useSample && item && item.url) ? item.url : '';
+    if (!url) {
         if (onProgress) onProgress(100);
         return createHumanoidSample();
     }
@@ -93,7 +101,10 @@ async function loadModelByItem(item, onProgress) {
         }
     };
     if (clean.endsWith('.glb') || clean.endsWith('.gltf')) {
-        const gltf = await new GLTFLoader().loadAsync(url, progCb);
+        const gltfLoader = new GLTFLoader();
+        // Registra o decoder compartilhado: obrigatório para GLBs com KHR_draco_mesh_compression.
+        gltfLoader.setDRACOLoader(dracoLoader);
+        const gltf = await gltfLoader.loadAsync(url, progCb);
         return gltf.scene;
     }
     if (clean.endsWith('.fbx')) return await new FBXLoader().loadAsync(url, progCb);
@@ -238,7 +249,7 @@ function mountViewer(container, item) {
     }
     rafId = requestAnimationFrame(animate);
 
-    return {
+    const instance = {
         toggleWireframe() {
             wireframeOn = !wireframeOn;
             if (rootObj) {
@@ -271,6 +282,10 @@ function mountViewer(container, item) {
             renderer.dispose();
         },
     };
+
+    // Registra a instância no palco para permitir dispose externo (modal, troca de projeto).
+    container.__fuchsViewer = instance;
+    return instance;
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -357,3 +372,19 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+
+// ---------------------------------------------------------------------------
+// API pública: permite montar o visualizador em qualquer palco (ex.: modal de
+// Projetos Pessoais na home, que não tem a página single-projeto).
+// Exposto em window.FuchsViewer3D pelo main.js / outros módulos.
+// ---------------------------------------------------------------------------
+window.FuchsViewer3D = { mountViewer, disposeAll };
+function disposeAll() {
+    document.querySelectorAll('.js-fuchs-3d-viewer').forEach(stage => {
+        const inst = stage.__fuchsViewer;
+        if (inst && typeof inst.dispose === 'function') {
+            inst.dispose();
+            stage.__fuchsViewer = null;
+        }
+    });
+}
