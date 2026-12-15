@@ -3,11 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <title>Visualizers Musicais &#8211; Fuchs Audiovisual</title>
 <meta name='robots' content='max-image-preview:large' />
-<link rel='dns-prefetch' href='//fonts.googleapis.com' />
+
 
 
 <meta name="description" content="Portfolio de Diana Fuchs">
@@ -53,17 +51,12 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 /*# sourceURL=global-styles-inline-css */
 </style>
 
-<link rel='stylesheet' id='fuchs-fonts-css' href='https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&#038;family=Montserrat:wght@600;800&#038;family=Oswald:wght@600;700&#038;family=Playfair+Display:wght@600;700&#038;family=Plus+Jakarta+Sans:wght@400;500;600;700&#038;family=Space+Grotesk:wght@500;700&#038;family=Syne:wght@700;800&#038;display=swap' media='all' />
-<link rel='stylesheet' id='fuchs-tokens-css' href='../../wp-content/themes/fuchs-portfolio/assets/css/tokens.css?ver=3.8.2' media='all' />
-<link rel='stylesheet' id='fuchs-base-css' href='../../wp-content/themes/fuchs-portfolio/assets/css/base.css?ver=3.8.2' media='all' />
-<link rel='stylesheet' id='fuchs-components-css' href='../../wp-content/themes/fuchs-portfolio/assets/css/components.css?ver=3.8.2' media='all' />
-<link rel='stylesheet' id='fuchs-pages-css' href='../../wp-content/themes/fuchs-portfolio/assets/css/pages.css?ver=3.8.2' media='all' />
-<link rel='stylesheet' id='fuchs-global-upgrades-css' href='../../wp-content/themes/fuchs-portfolio/assets/css/global-upgrades.css?ver=3.8.2' media='all' />
+<link rel='stylesheet' id='fuchs-bundle-css' href='../../wp-content/themes/fuchs-portfolio/assets/dist/main.min.css?ver=1797296718' media='all' />
 
 <meta name="generator" content="WordPress 7.1.5" />
 
 
-</head>
+<script>document.createElement( "picture" );if(!window.HTMLPictureElement && document.addEventListener) {window.addEventListener("DOMContentLoaded", function() {var s = document.createElement("script");s.src = "../../wp-content/plugins/webp-express/js/picturefill.min.js";document.body.appendChild(s);});}</script></head>
 <body class="wp-singular projeto-template-default single single-projeto postid-58 wp-theme-fuchs-portfolio">
 <canvas id="fuchs-starfield" class="starfield-canvas" aria-hidden="true"></canvas>
 <div id="fuchs-space-transition" class="space-transition plasma-page-transition is-entering" aria-hidden="true">
@@ -71,7 +64,18 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     <div class="pt-plasma-blob pt-blob-2"></div>
     <div class="pt-plasma-blob pt-blob-3"></div>
     <div class="pt-plasma-grain"></div>
+    
+    <!-- Conteúdo central da transição: Logo/Título + "carregando..." com efeito typewriter -->
+    <div class="pt-center-content" aria-live="polite" aria-atomic="true">
+        <div class="pt-brand" style="font-family: 'Syne', sans-serif;">
+                            <span class="pt-logo-text">DIANA FUCHS<span class="brand-dot">.</span></span>
+                    </div>
+        <div class="pt-loading-label" aria-label="Carregando">
+            <span class="pt-typewriter" data-text="carregando..."></span>
+        </div>
+    </div>
 </div>
+
 <header class="site-header" id="site-header">
     <div class="container header-inner">
         <a href="../../" class="brand-logo" style="font-family: 'Syne', sans-serif;">
@@ -149,9 +153,33 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
             </div>
 </div>
 
+<nav class="breadcrumb-nav" aria-label="Navegação estrutural">
+    <div class="container">
+        <ol class="breadcrumb-list" itemscope itemtype="https://schema.org/BreadcrumbList">
+            <li class="breadcrumb-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                <a href="../../" itemprop="item">
+                    <span itemprop="name">Início</span>
+                </a>
+                <meta itemprop="position" content="1">
+            </li>
+                            <li class="breadcrumb-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                    <a href="../../portfolio/" itemprop="item">
+                        <span itemprop="name">Portfólio</span>
+                    </a>
+                    <meta itemprop="position" content="2">
+                </li>
+                <li class="breadcrumb-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                    <span itemprop="name">Visualizers Musicais</span>
+                    <meta itemprop="position" content="3">
+                </li>
+                    </ol>
+    </div>
+</nav>
+
 <main id="main-content">
 
 <article class="single-project-page">
+
     <div class="container">
         <a href="../../portfolio/" class="back-link"><svg class="fuchs-ico fuchs-ico-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> Voltar ao Portfólio</a>
 
@@ -183,7 +211,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
                                         <div class="fuchs-player-wrap"><iframe src="https://www.youtube-nocookie.com/embed/zBoxX7ipt3g?rel=0&#038;modestbranding=1" title="Músicas para Demolir Laje - DJ TIJOLO" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>                                    </div>
                                     <div class="ring-slide-bar">
                                         <span class="ring-slide-caption">
-                                            <svg class="fuchs-ico fuchs-ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>                                             Músicas para Demolir Laje - DJ TIJOLO                                                                                    </span>
+                                            <svg class="fuchs-ico fuchs-ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>                                             Músicas para Demolir Laje - DJ TIJOLO                                                                                            <span class="video-views-badge"><svg class="fuchs-ico fuchs-ico-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> 53,9K views</span>
+                                                                                    </span>
                                         <button type="button" class="btn btn-glass btn-sm js-ring-fullscreen" data-index="1" aria-label="Abrir em tela cheia">
                                             ⛶ Tela cheia
                                         </button>
@@ -266,8 +295,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
                                         <div class="fuchs-player-wrap"><iframe src="https://www.youtube-nocookie.com/embed/0SJjviuVNto?rel=0&#038;modestbranding=1" title="Vibox - Tudo Ok ft. Nego Iego &amp; Rymu Crespx" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>                                    </div>
                                     <div class="ring-slide-bar">
                                         <span class="ring-slide-caption">
-                                            <svg class="fuchs-ico fuchs-ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>                                             Vibox - Tudo Ok ft. Nego Iego &amp; Rymu Crespx                                                                                            <span class="video-views-badge"><svg class="fuchs-ico fuchs-ico-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> 1,8K views</span>
-                                                                                    </span>
+                                            <svg class="fuchs-ico fuchs-ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>                                             Vibox - Tudo Ok ft. Nego Iego &amp; Rymu Crespx                                                                                    </span>
                                         <button type="button" class="btn btn-glass btn-sm js-ring-fullscreen" data-index="7" aria-label="Abrir em tela cheia">
                                             ⛶ Tela cheia
                                         </button>
@@ -294,8 +322,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
                                         <div class="fuchs-player-wrap"><iframe src="https://www.youtube-nocookie.com/embed/Q3iv0MQOcUE?rel=0&#038;modestbranding=1" title="Cassiel x Yescal - HIGH TECH LOW LIFE" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>                                    </div>
                                     <div class="ring-slide-bar">
                                         <span class="ring-slide-caption">
-                                            <svg class="fuchs-ico fuchs-ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>                                             Cassiel x Yescal - HIGH TECH LOW LIFE                                                                                            <span class="video-views-badge"><svg class="fuchs-ico fuchs-ico-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> 1,6K views</span>
-                                                                                    </span>
+                                            <svg class="fuchs-ico fuchs-ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>                                             Cassiel x Yescal - HIGH TECH LOW LIFE                                                                                    </span>
                                         <button type="button" class="btn btn-glass btn-sm js-ring-fullscreen" data-index="9" aria-label="Abrir em tela cheia">
                                             ⛶ Tela cheia
                                         </button>
@@ -374,7 +401,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
             <span class="eyebrow">DETALHES</span>
             <h2 class="meta-heading">Ficha Técnica</h2>
             <dl class="meta-list meta-list-horizontal">
-                                    <div class="meta-item"><dt>Contratante</dt><dd>Mr King 300, 300 Faveladxs, DJ TIJOLO, Engrenagem Urbana, Lil Sttark, etc</dd></div>
+                                                    <div class="meta-item"><dt>Contratante</dt><dd>Mr King 300, 300 Faveladxs, DJ TIJOLO, Engrenagem Urbana, Lil Sttark, etc</dd></div>
                                                     <div class="meta-item"><dt>Data / Período</dt><dd>2020-2026</dd></div>
                                                     <div class="meta-item">
                         <dt>Ferramentas</dt>
@@ -405,53 +432,53 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
                 </div>
                 <div class="portfolio-grid related-projects-grid">
                     <article
-    class="project-card js-tilt-card portfolio-card-pop" style="--card-idx:0;"    data-year="2023"
-    data-tags="after-effects,premiere-pro"
-    data-search="série de vídeos &#8211; caju benefícios série de vídeos com personagem animado juca caju benefícios after effects, premiere pro"
+    class="project-card js-tilt-card portfolio-card-pop" style="--card-idx:0;"    data-year="2022"
+    data-tags="after-effects,premiere-pro,videoclipe"
+    data-search="videoclipes videoclipes para artistas independentes leo betsa, mario kemp, 300 faveladxs, dy fuchs premiere pro, after effects"
+    data-date="20231102"
+>
+    <a href="../../portfolio/videoclipes/" class="project-card-link">
+        <div class="project-card-bg">
+                                            <picture><source srcset="../../wp-content/webp-express/webp-images/uploads/2023/11/screenshot-2026-12-02-141846-960x600.png.webp" type="image/webp"><img src="../../wp-content/uploads/2023/11/screenshot-2026-12-02-141846-960x600.png" alt="Videoclipes" width="960" height="600" loading="lazy" decoding="async" class="webpexpress-processed"></picture>
+                    </div>
+        <div class="project-card-overlay"></div>
+        <div class="project-card-content">
+            <h3 class="project-card-title">Videoclipes</h3>
+                            <p class="project-card-subtitle">Videoclipes para artistas independentes</p>
+                    </div>
+    </a>
+</article>
+<article
+    class="project-card js-tilt-card portfolio-card-pop" style="--card-idx:1;"    data-year="2026"
+    data-tags="ead-treinamento,premiere-pro"
+    data-search="keeta &#8211; projeto digital favela série de vídeos da keeta para entregadores keeta premiere pro"
     data-date="20261201"
 >
-    <a href="../../portfolio/teste-2/" class="project-card-link">
+    <a href="../../portfolio/teste-3/" class="project-card-link">
         <div class="project-card-bg">
-                            <img src="../../wp-content/uploads/2026/12/screenshot-2026-12-02-134642-1-960x600.png" alt="Série de vídeos &#8211; Caju Benefícios" loading="lazy" decoding="async">
+                                            <picture><source srcset="../../wp-content/webp-express/webp-images/uploads/2026/12/Capturar-960x600.png.webp" type="image/webp"><img src="../../wp-content/uploads/2026/12/Capturar-960x600.png" alt="Keeta &#8211; Projeto Digital Favela" width="960" height="600" loading="lazy" decoding="async" class="webpexpress-processed"></picture>
                     </div>
         <div class="project-card-overlay"></div>
         <div class="project-card-content">
-            <h3 class="project-card-title">Série de vídeos &#8211; Caju Benefícios</h3>
-                            <p class="project-card-subtitle">Série de vídeos com personagem animado Juca</p>
+            <h3 class="project-card-title">Keeta &#8211; Projeto Digital Favela</h3>
+                            <p class="project-card-subtitle">Série de vídeos da Keeta para entregadores</p>
                     </div>
     </a>
 </article>
 <article
-    class="project-card js-tilt-card portfolio-card-pop" style="--card-idx:1;"    data-year="2018"
-    data-tags="documentario,premiere-pro"
-    data-search="documentário infinitude documentário infinitiude - produtora cena universidade anhembi morumbi premiere pro"
-    data-date="20181202"
->
-    <a href="../../portfolio/documentario-infinitude/" class="project-card-link">
-        <div class="project-card-bg">
-                            <img src="../../wp-content/uploads/2018/12/screenshot-2026-12-02-142838-960x600.png" alt="Documentário InFinitude" loading="lazy" decoding="async">
-                    </div>
-        <div class="project-card-overlay"></div>
-        <div class="project-card-content">
-            <h3 class="project-card-title">Documentário InFinitude</h3>
-                            <p class="project-card-subtitle">Documentário InFinitiude - Produtora Cena</p>
-                    </div>
-    </a>
-</article>
-<article
-    class="project-card js-tilt-card portfolio-card-pop" style="--card-idx:2;"    data-year="2026"
-    data-tags="blender-3d,illustrator,ilustracao,photoshop"
-    data-search="capas de singles, albums &#038; eps capas para artistas musicais dj tijolo, lil sttark, engrenagem urbana, leo saud photoshop, illustrator, blender 3d"
+    class="project-card js-tilt-card portfolio-card-pop" style="--card-idx:2;"    data-year="2019"
+    data-tags="after-effects,ead-treinamento,institucional,premiere-pro"
+    data-search="hospital albert einstein vídeos desenvolvidos para hospital albert einstein hospital israelita brasileiro albert einstein premiere pro, after effects"
     data-date="20261202"
 >
-    <a href="../../portfolio/capas-de-singles-albums-eps/" class="project-card-link">
+    <a href="../../portfolio/hospital-albert-einstein/" class="project-card-link">
         <div class="project-card-bg">
-                            <img src="../../wp-content/uploads/2026/12/Capa-Bancamp-960x600.jpg" alt="Capas de Singles, Albums &#038; EPs" loading="lazy" decoding="async">
+                                            <picture><source srcset="../../wp-content/webp-express/webp-images/uploads/2026/12/Capturar-1-960x600.png.webp" type="image/webp"><img src="../../wp-content/uploads/2026/12/Capturar-1-960x600.png" alt="Hospital Albert Einstein" width="960" height="600" loading="lazy" decoding="async" class="webpexpress-processed"></picture>
                     </div>
         <div class="project-card-overlay"></div>
         <div class="project-card-content">
-            <h3 class="project-card-title">Capas de Singles, Albums &#038; EPs</h3>
-                            <p class="project-card-subtitle">Capas para artistas musicais</p>
+            <h3 class="project-card-title">Hospital Albert Einstein</h3>
+                            <p class="project-card-subtitle">Vídeos desenvolvidos para Hospital Albert Einstein</p>
                     </div>
     </a>
 </article>
@@ -574,11 +601,9 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <script type="speculationrules">
 {"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/fuchs-portfolio/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
 </script>
-<script id="fuchs-main-js" src="../../wp-content/themes/fuchs-portfolio/assets/js/main.js?ver=3.8.2"></script>
-<script id="fuchs-custom-select-js" src="../../wp-content/themes/fuchs-portfolio/assets/js/custom-select.js?ver=3.8.2"></script>
-<script id="fuchs-effects-js" src="../../wp-content/themes/fuchs-portfolio/assets/js/effects.js?ver=3.8.2"></script>
-<script id="fuchs-ring-carousel-js" src="../../wp-content/themes/fuchs-portfolio/assets/js/ring-carousel.js?ver=3.8.2"></script>
-<script type="module" src="../../wp-content/themes/fuchs-portfolio/assets/js/viewer-3d.js?ver=3.8.2"></script>
+<script id="fuchs-bundle-js" src="../../wp-content/themes/fuchs-portfolio/assets/dist/main.min.js?ver=1797296718"></script>
+<script src="../../wp-content/themes/fuchs-portfolio/assets/dist/ring-carousel.min.js?ver=1797296718" defer></script>
+<script type="module" src="../../wp-content/themes/fuchs-portfolio/assets/dist/viewer-3d.min.js?ver=1797296718"></script>
 
 <script type="module">
 /*! This file is auto-generated */

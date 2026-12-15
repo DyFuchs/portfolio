@@ -3,11 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <title>Hospital Albert Einstein &#8211; Fuchs Audiovisual</title>
 <meta name='robots' content='max-image-preview:large' />
-<link rel='dns-prefetch' href='//fonts.googleapis.com' />
+
 
 
 <meta name="description" content="Projetos audiovisuais desenvolvidos por Diana Fuchs para o Hospital Albert Einstein">
@@ -53,17 +51,12 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 /*# sourceURL=global-styles-inline-css */
 </style>
 
-<link rel='stylesheet' id='fuchs-fonts-css' href='https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&#038;family=Montserrat:wght@600;800&#038;family=Oswald:wght@600;700&#038;family=Playfair+Display:wght@600;700&#038;family=Plus+Jakarta+Sans:wght@400;500;600;700&#038;family=Space+Grotesk:wght@500;700&#038;family=Syne:wght@700;800&#038;display=swap' media='all' />
-<link rel='stylesheet' id='fuchs-tokens-css' href='../../wp-content/themes/fuchs-portfolio/assets/css/tokens.css?ver=3.8.2' media='all' />
-<link rel='stylesheet' id='fuchs-base-css' href='../../wp-content/themes/fuchs-portfolio/assets/css/base.css?ver=3.8.2' media='all' />
-<link rel='stylesheet' id='fuchs-components-css' href='../../wp-content/themes/fuchs-portfolio/assets/css/components.css?ver=3.8.2' media='all' />
-<link rel='stylesheet' id='fuchs-pages-css' href='../../wp-content/themes/fuchs-portfolio/assets/css/pages.css?ver=3.8.2' media='all' />
-<link rel='stylesheet' id='fuchs-global-upgrades-css' href='../../wp-content/themes/fuchs-portfolio/assets/css/global-upgrades.css?ver=3.8.2' media='all' />
+<link rel='stylesheet' id='fuchs-bundle-css' href='../../wp-content/themes/fuchs-portfolio/assets/dist/main.min.css?ver=1797296718' media='all' />
 
 <meta name="generator" content="WordPress 7.1.5" />
 
 
-</head>
+<script>document.createElement( "picture" );if(!window.HTMLPictureElement && document.addEventListener) {window.addEventListener("DOMContentLoaded", function() {var s = document.createElement("script");s.src = "../../wp-content/plugins/webp-express/js/picturefill.min.js";document.body.appendChild(s);});}</script></head>
 <body class="wp-singular projeto-template-default single single-projeto postid-52 wp-theme-fuchs-portfolio">
 <canvas id="fuchs-starfield" class="starfield-canvas" aria-hidden="true"></canvas>
 <div id="fuchs-space-transition" class="space-transition plasma-page-transition is-entering" aria-hidden="true">
@@ -71,7 +64,18 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     <div class="pt-plasma-blob pt-blob-2"></div>
     <div class="pt-plasma-blob pt-blob-3"></div>
     <div class="pt-plasma-grain"></div>
+    
+    <!-- Conteúdo central da transição: Logo/Título + "carregando..." com efeito typewriter -->
+    <div class="pt-center-content" aria-live="polite" aria-atomic="true">
+        <div class="pt-brand" style="font-family: 'Syne', sans-serif;">
+                            <span class="pt-logo-text">DIANA FUCHS<span class="brand-dot">.</span></span>
+                    </div>
+        <div class="pt-loading-label" aria-label="Carregando">
+            <span class="pt-typewriter" data-text="carregando..."></span>
+        </div>
+    </div>
 </div>
+
 <header class="site-header" id="site-header">
     <div class="container header-inner">
         <a href="../../" class="brand-logo" style="font-family: 'Syne', sans-serif;">
@@ -149,9 +153,33 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
             </div>
 </div>
 
+<nav class="breadcrumb-nav" aria-label="Navegação estrutural">
+    <div class="container">
+        <ol class="breadcrumb-list" itemscope itemtype="https://schema.org/BreadcrumbList">
+            <li class="breadcrumb-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                <a href="../../" itemprop="item">
+                    <span itemprop="name">Início</span>
+                </a>
+                <meta itemprop="position" content="1">
+            </li>
+                            <li class="breadcrumb-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                    <a href="../../portfolio/" itemprop="item">
+                        <span itemprop="name">Portfólio</span>
+                    </a>
+                    <meta itemprop="position" content="2">
+                </li>
+                <li class="breadcrumb-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                    <span itemprop="name">Hospital Albert Einstein</span>
+                    <meta itemprop="position" content="3">
+                </li>
+                    </ol>
+    </div>
+</nav>
+
 <main id="main-content">
 
 <article class="single-project-page">
+
     <div class="container">
         <a href="../../portfolio/" class="back-link"><svg class="fuchs-ico fuchs-ico-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> Voltar ao Portfólio</a>
 
@@ -280,7 +308,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
             <span class="eyebrow">DETALHES</span>
             <h2 class="meta-heading">Ficha Técnica</h2>
             <dl class="meta-list meta-list-horizontal">
-                                    <div class="meta-item"><dt>Contratante</dt><dd>Hospital Israelita Brasileiro Albert Einstein</dd></div>
+                                                    <div class="meta-item"><dt>Contratante</dt><dd>Hospital Israelita Brasileiro Albert Einstein</dd></div>
                                                     <div class="meta-item"><dt>Data / Período</dt><dd>2017-2019</dd></div>
                                                     <div class="meta-item">
                         <dt>Ferramentas</dt>
@@ -309,53 +337,53 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
                 </div>
                 <div class="portfolio-grid related-projects-grid">
                     <article
-    class="project-card js-tilt-card portfolio-card-pop" style="--card-idx:0;"    data-year="2025"
-    data-tags="blender-3d,premiere-pro"
-    data-search="experimento fenda dupla &#8211; unificação com o todo animação 3d sobre o experimento da fenda dupla unificação com o todo blender 3d, premiere pro"
-    data-date="20251202"
->
-    <a href="../../portfolio/experimento-fenda-dupla-unificacao-com-o-todo/" class="project-card-link">
-        <div class="project-card-bg">
-                            <img src="../../wp-content/uploads/2026/12/Capturar-2-960x600.png" alt="Experimento Fenda Dupla &#8211; Unificação com o Todo" loading="lazy" decoding="async">
-                    </div>
-        <div class="project-card-overlay"></div>
-        <div class="project-card-content">
-            <h3 class="project-card-title">Experimento Fenda Dupla &#8211; Unificação com o Todo</h3>
-                            <p class="project-card-subtitle">Animação 3D sobre o experimento da Fenda Dupla</p>
-                    </div>
-    </a>
-</article>
-<article
-    class="project-card js-tilt-card portfolio-card-pop" style="--card-idx:1;"    data-year="2018"
-    data-tags="curta-metragem,premiere-pro"
-    data-search="curta &#8220;empatia&#8221; &#8211; acácia filmes curta-metragem &quot;empatia&quot;, por acácia filmes universidade anhembi morumbi premiere pro"
-    data-date="20181202"
->
-    <a href="../../portfolio/curta-empatia-acacia-filmes/" class="project-card-link">
-        <div class="project-card-bg">
-                            <img src="../../wp-content/uploads/2018/12/screenshot-2026-12-02-143503-960x600.png" alt="Curta &#8220;Empatia&#8221; &#8211; Acácia Filmes" loading="lazy" decoding="async">
-                    </div>
-        <div class="project-card-overlay"></div>
-        <div class="project-card-content">
-            <h3 class="project-card-title">Curta &#8220;Empatia&#8221; &#8211; Acácia Filmes</h3>
-                            <p class="project-card-subtitle">Curta-metragem &quot;Empatia&quot;, por Acácia Filmes</p>
-                    </div>
-    </a>
-</article>
-<article
-    class="project-card js-tilt-card portfolio-card-pop" style="--card-idx:2;"    data-year="2022"
+    class="project-card js-tilt-card portfolio-card-pop" style="--card-idx:0;"    data-year="2022"
     data-tags="after-effects,premiere-pro,videoclipe"
     data-search="videoclipes videoclipes para artistas independentes leo betsa, mario kemp, 300 faveladxs, dy fuchs premiere pro, after effects"
     data-date="20231102"
 >
     <a href="../../portfolio/videoclipes/" class="project-card-link">
         <div class="project-card-bg">
-                            <img src="../../wp-content/uploads/2023/11/screenshot-2026-12-02-141846-960x600.png" alt="Videoclipes" loading="lazy" decoding="async">
+                                            <picture><source srcset="../../wp-content/webp-express/webp-images/uploads/2023/11/screenshot-2026-12-02-141846-960x600.png.webp" type="image/webp"><img src="../../wp-content/uploads/2023/11/screenshot-2026-12-02-141846-960x600.png" alt="Videoclipes" width="960" height="600" loading="lazy" decoding="async" class="webpexpress-processed"></picture>
                     </div>
         <div class="project-card-overlay"></div>
         <div class="project-card-content">
             <h3 class="project-card-title">Videoclipes</h3>
                             <p class="project-card-subtitle">Videoclipes para artistas independentes</p>
+                    </div>
+    </a>
+</article>
+<article
+    class="project-card js-tilt-card portfolio-card-pop" style="--card-idx:1;"    data-year="2026"
+    data-tags="ead-treinamento,premiere-pro"
+    data-search="fiap / grupo alun projetos desenvolvidos na fiap fiap premiere pro"
+    data-date="20261202"
+>
+    <a href="../../portfolio/testeee/" class="project-card-link">
+        <div class="project-card-bg">
+                                            <picture><source srcset="../../wp-content/webp-express/webp-images/uploads/2026/12/screenshot-2026-12-02-134115-1-960x600.png.webp" type="image/webp"><img src="../../wp-content/uploads/2026/12/screenshot-2026-12-02-134115-1-960x600.png" alt="FIAP / Grupo Alun" width="960" height="600" loading="lazy" decoding="async" class="webpexpress-processed"></picture>
+                    </div>
+        <div class="project-card-overlay"></div>
+        <div class="project-card-content">
+            <h3 class="project-card-title">FIAP / Grupo Alun</h3>
+                            <p class="project-card-subtitle">Projetos desenvolvidos na FIAP</p>
+                    </div>
+    </a>
+</article>
+<article
+    class="project-card js-tilt-card portfolio-card-pop" style="--card-idx:2;"    data-year="2018"
+    data-tags="curta-metragem,premiere-pro"
+    data-search="curta &#8220;empatia&#8221; &#8211; acácia filmes curta-metragem &quot;empatia&quot;, por acácia filmes universidade anhembi morumbi premiere pro"
+    data-date="20181202"
+>
+    <a href="../../portfolio/curta-empatia-acacia-filmes/" class="project-card-link">
+        <div class="project-card-bg">
+                                            <picture><source srcset="../../wp-content/webp-express/webp-images/uploads/2018/12/screenshot-2026-12-02-143503-960x600.png.webp" type="image/webp"><img src="../../wp-content/uploads/2018/12/screenshot-2026-12-02-143503-960x600.png" alt="Curta &#8220;Empatia&#8221; &#8211; Ac&#225;cia Filmes" width="960" height="600" loading="lazy" decoding="async" class="webpexpress-processed"></picture>
+                    </div>
+        <div class="project-card-overlay"></div>
+        <div class="project-card-content">
+            <h3 class="project-card-title">Curta &#8220;Empatia&#8221; &#8211; Acácia Filmes</h3>
+                            <p class="project-card-subtitle">Curta-metragem &quot;Empatia&quot;, por Acácia Filmes</p>
                     </div>
     </a>
 </article>
@@ -478,11 +506,9 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <script type="speculationrules">
 {"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/fuchs-portfolio/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
 </script>
-<script id="fuchs-main-js" src="../../wp-content/themes/fuchs-portfolio/assets/js/main.js?ver=3.8.2"></script>
-<script id="fuchs-custom-select-js" src="../../wp-content/themes/fuchs-portfolio/assets/js/custom-select.js?ver=3.8.2"></script>
-<script id="fuchs-effects-js" src="../../wp-content/themes/fuchs-portfolio/assets/js/effects.js?ver=3.8.2"></script>
-<script id="fuchs-ring-carousel-js" src="../../wp-content/themes/fuchs-portfolio/assets/js/ring-carousel.js?ver=3.8.2"></script>
-<script type="module" src="../../wp-content/themes/fuchs-portfolio/assets/js/viewer-3d.js?ver=3.8.2"></script>
+<script id="fuchs-bundle-js" src="../../wp-content/themes/fuchs-portfolio/assets/dist/main.min.js?ver=1797296718"></script>
+<script src="../../wp-content/themes/fuchs-portfolio/assets/dist/ring-carousel.min.js?ver=1797296718" defer></script>
+<script type="module" src="../../wp-content/themes/fuchs-portfolio/assets/dist/viewer-3d.min.js?ver=1797296718"></script>
 
 <script type="module">
 /*! This file is auto-generated */
