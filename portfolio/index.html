@@ -3,17 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <title>Projetos &#8211; Fuchs Audiovisual</title>
 <meta name='robots' content='max-image-preview:large' />
-<link rel='dns-prefetch' href='//fonts.googleapis.com' />
 
-<meta name="description" content="Portfolio de Diana Fuchs">
+
+<meta name="description" content="Catálogo completo de projetos audiovisuais de Diana Fuchs — Motion design, edição de vídeo, animação 3D, videoclipes, documentários e videoaulas. Filtre por ano, tag ou ferramenta.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fuchs Audiovisual">
 <meta property="og:title" content="Projetos &#8211; Fuchs Audiovisual">
-<meta property="og:description" content="Portfolio de Diana Fuchs">
+<meta property="og:description" content="Catálogo completo de projetos audiovisuais de Diana Fuchs — Motion design, edição de vídeo, animação 3D, videoclipes, documentários e videoaulas. Filtre por ano, tag ou ferramenta.">
 <meta property="og:url" content="../portfolio">
 <meta name="twitter:card" content="summary_large_image">
 <style id="wp-img-auto-sizes-contain-inline-css">
@@ -51,15 +49,10 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 /*# sourceURL=global-styles-inline-css */
 </style>
 
-<link rel='stylesheet' id='fuchs-fonts-css' href='https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&#038;family=Montserrat:wght@600;800&#038;family=Oswald:wght@600;700&#038;family=Playfair+Display:wght@600;700&#038;family=Plus+Jakarta+Sans:wght@400;500;600;700&#038;family=Space+Grotesk:wght@500;700&#038;family=Syne:wght@700;800&#038;display=swap' media='all' />
-<link rel='stylesheet' id='fuchs-tokens-css' href='../wp-content/themes/fuchs-portfolio/assets/css/tokens.css?ver=3.8.2' media='all' />
-<link rel='stylesheet' id='fuchs-base-css' href='../wp-content/themes/fuchs-portfolio/assets/css/base.css?ver=3.8.2' media='all' />
-<link rel='stylesheet' id='fuchs-components-css' href='../wp-content/themes/fuchs-portfolio/assets/css/components.css?ver=3.8.2' media='all' />
-<link rel='stylesheet' id='fuchs-pages-css' href='../wp-content/themes/fuchs-portfolio/assets/css/pages.css?ver=3.8.2' media='all' />
-<link rel='stylesheet' id='fuchs-global-upgrades-css' href='../wp-content/themes/fuchs-portfolio/assets/css/global-upgrades.css?ver=3.8.2' media='all' />
+<link rel='stylesheet' id='fuchs-bundle-css' href='../wp-content/themes/fuchs-portfolio/assets/dist/main.min.css?ver=1797296718' media='all' />
 
 <meta name="generator" content="WordPress 7.1.5" />
-</head>
+<script>document.createElement( "picture" );if(!window.HTMLPictureElement && document.addEventListener) {window.addEventListener("DOMContentLoaded", function() {var s = document.createElement("script");s.src = "../wp-content/plugins/webp-express/js/picturefill.min.js";document.body.appendChild(s);});}</script></head>
 <body class="archive post-type-archive post-type-archive-projeto wp-theme-fuchs-portfolio">
 <canvas id="fuchs-starfield" class="starfield-canvas" aria-hidden="true"></canvas>
 <div id="fuchs-space-transition" class="space-transition plasma-page-transition is-entering" aria-hidden="true">
@@ -67,7 +60,18 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     <div class="pt-plasma-blob pt-blob-2"></div>
     <div class="pt-plasma-blob pt-blob-3"></div>
     <div class="pt-plasma-grain"></div>
+    
+    <!-- Conteúdo central da transição: Logo/Título + "carregando..." com efeito typewriter -->
+    <div class="pt-center-content" aria-live="polite" aria-atomic="true">
+        <div class="pt-brand" style="font-family: 'Syne', sans-serif;">
+                            <span class="pt-logo-text">DIANA FUCHS<span class="brand-dot">.</span></span>
+                    </div>
+        <div class="pt-loading-label" aria-label="Carregando">
+            <span class="pt-typewriter" data-text="carregando..."></span>
+        </div>
+    </div>
 </div>
+
 <header class="site-header" id="site-header">
     <div class="container header-inner">
         <a href="../" class="brand-logo" style="font-family: 'Syne', sans-serif;">
@@ -145,12 +149,30 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
             </div>
 </div>
 
+<nav class="breadcrumb-nav" aria-label="Navegação estrutural">
+    <div class="container">
+        <ol class="breadcrumb-list" itemscope itemtype="https://schema.org/BreadcrumbList">
+            <li class="breadcrumb-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                <a href="../" itemprop="item">
+                    <span itemprop="name">Início</span>
+                </a>
+                <meta itemprop="position" content="1">
+            </li>
+                            <li class="breadcrumb-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                    <span itemprop="name">Portfólio</span>
+                    <meta itemprop="position" content="2">
+                </li>
+                    </ol>
+    </div>
+</nav>
+
 <main id="main-content">
 
 <section class="page-hero-compact">
     <div class="container">
         <span class="eyebrow">CATÁLOGO COMPLETO</span>
         <h1 class="page-title">PORTFÓLIO.</h1>
+        <p class="archive-intro">Catálogo completo de projetos audiovisuais de Diana Fuchs — Motion design, edição de vídeo, animação 3D, videoclipes, documentários e videoaulas. Filtre por ano, tag ou ferramenta para explorar casos reais.</p>
     </div>
 </section>
 
@@ -252,48 +274,14 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 
         <div class="portfolio-grid" id="portfolio-grid">
             <article
-    class="project-card js-tilt-card portfolio-card-pop" style="--card-idx:0;"    data-year="2022"
-    data-tags=""
-    data-search="série cultural swap banking série de vídeos internos sobre a cultura da empresa swap banking premiere pro, after effects, illustrator"
-    data-date="20261211"
->
-    <a href="../portfolio/serie-cultural-swap-banking/" class="project-card-link">
-        <div class="project-card-bg">
-                            <img src="../wp-content/uploads/2026/12/WhatsApp-Image-2026-12-11-at-15.46.29-960x600.jpeg" alt="Série Cultural SWAP Banking" loading="lazy" decoding="async">
-                    </div>
-        <div class="project-card-overlay"></div>
-        <div class="project-card-content">
-            <h3 class="project-card-title">Série Cultural SWAP Banking</h3>
-                            <p class="project-card-subtitle">Série de vídeos internos sobre a cultura da empresa</p>
-                    </div>
-    </a>
-</article>
-<article
-    class="project-card js-tilt-card portfolio-card-pop" style="--card-idx:1;"    data-year="2026"
-    data-tags="blender-3d,illustrator,ilustracao,photoshop"
-    data-search="capas de singles, albums &#038; eps capas para artistas musicais dj tijolo, lil sttark, engrenagem urbana, leo saud photoshop, illustrator, blender 3d"
-    data-date="20261202"
->
-    <a href="../portfolio/capas-de-singles-albums-eps/" class="project-card-link">
-        <div class="project-card-bg">
-                            <img src="../wp-content/uploads/2026/12/Capa-Bancamp-960x600.jpg" alt="Capas de Singles, Albums &#038; EPs" loading="lazy" decoding="async">
-                    </div>
-        <div class="project-card-overlay"></div>
-        <div class="project-card-content">
-            <h3 class="project-card-title">Capas de Singles, Albums &#038; EPs</h3>
-                            <p class="project-card-subtitle">Capas para artistas musicais</p>
-                    </div>
-    </a>
-</article>
-<article
-    class="project-card js-tilt-card portfolio-card-pop" style="--card-idx:2;"    data-year="2019"
+    class="project-card js-tilt-card portfolio-card-pop" style="--card-idx:0;"    data-year="2019"
     data-tags="after-effects,ead-treinamento,institucional,premiere-pro"
     data-search="hospital albert einstein vídeos desenvolvidos para hospital albert einstein hospital israelita brasileiro albert einstein premiere pro, after effects"
     data-date="20261202"
 >
     <a href="../portfolio/hospital-albert-einstein/" class="project-card-link">
         <div class="project-card-bg">
-                            <img src="../wp-content/uploads/2026/12/Capturar-1-960x600.png" alt="Hospital Albert Einstein" loading="lazy" decoding="async">
+                                            <picture><source srcset="../wp-content/webp-express/webp-images/uploads/2026/12/Capturar-1-960x600.png.webp" type="image/webp"><img src="../wp-content/uploads/2026/12/Capturar-1-960x600.png" alt="Hospital Albert Einstein" width="960" height="600" loading="lazy" decoding="async" class="webpexpress-processed"></picture>
                     </div>
         <div class="project-card-overlay"></div>
         <div class="project-card-content">
@@ -303,14 +291,14 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     </a>
 </article>
 <article
-    class="project-card js-tilt-card portfolio-card-pop" style="--card-idx:3;"    data-year="2026"
+    class="project-card js-tilt-card portfolio-card-pop" style="--card-idx:1;"    data-year="2026"
     data-tags="ead-treinamento,premiere-pro"
     data-search="fiap / grupo alun projetos desenvolvidos na fiap fiap premiere pro"
     data-date="20261202"
 >
     <a href="../portfolio/testeee/" class="project-card-link">
         <div class="project-card-bg">
-                            <img src="../wp-content/uploads/2026/12/screenshot-2026-12-02-134115-1-960x600.png" alt="FIAP / Grupo Alun" loading="lazy" decoding="async">
+                                            <picture><source srcset="../wp-content/webp-express/webp-images/uploads/2026/12/screenshot-2026-12-02-134115-1-960x600.png.webp" type="image/webp"><img src="../wp-content/uploads/2026/12/screenshot-2026-12-02-134115-1-960x600.png" alt="FIAP / Grupo Alun" width="960" height="600" loading="lazy" decoding="async" class="webpexpress-processed"></picture>
                     </div>
         <div class="project-card-overlay"></div>
         <div class="project-card-content">
@@ -320,14 +308,14 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     </a>
 </article>
 <article
-    class="project-card js-tilt-card portfolio-card-pop" style="--card-idx:4;"    data-year="2026"
+    class="project-card js-tilt-card portfolio-card-pop" style="--card-idx:2;"    data-year="2026"
     data-tags="ead-treinamento,premiere-pro"
     data-search="keeta &#8211; projeto digital favela série de vídeos da keeta para entregadores keeta premiere pro"
     data-date="20261201"
 >
     <a href="../portfolio/teste-3/" class="project-card-link">
         <div class="project-card-bg">
-                            <img src="../wp-content/uploads/2026/12/Capturar-960x600.png" alt="Keeta &#8211; Projeto Digital Favela" loading="lazy" decoding="async">
+                                            <picture><source srcset="../wp-content/webp-express/webp-images/uploads/2026/12/Capturar-960x600.png.webp" type="image/webp"><img src="../wp-content/uploads/2026/12/Capturar-960x600.png" alt="Keeta &#8211; Projeto Digital Favela" width="960" height="600" loading="lazy" decoding="async" class="webpexpress-processed"></picture>
                     </div>
         <div class="project-card-overlay"></div>
         <div class="project-card-content">
@@ -337,14 +325,14 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     </a>
 </article>
 <article
-    class="project-card js-tilt-card portfolio-card-pop" style="--card-idx:5;"    data-year="2023"
+    class="project-card js-tilt-card portfolio-card-pop" style="--card-idx:3;"    data-year="2023"
     data-tags="after-effects,premiere-pro"
     data-search="série de vídeos &#8211; caju benefícios série de vídeos com personagem animado juca caju benefícios after effects, premiere pro"
     data-date="20261201"
 >
     <a href="../portfolio/teste-2/" class="project-card-link">
         <div class="project-card-bg">
-                            <img src="../wp-content/uploads/2026/12/screenshot-2026-12-02-134642-1-960x600.png" alt="Série de vídeos &#8211; Caju Benefícios" loading="lazy" decoding="async">
+                                            <picture><source srcset="../wp-content/webp-express/webp-images/uploads/2026/12/screenshot-2026-12-02-134642-1-960x600.png.webp" type="image/webp"><img src="../wp-content/uploads/2026/12/screenshot-2026-12-02-134642-1-960x600.png" alt="S&#233;rie de v&#237;deos &#8211; Caju Benef&#237;cios" width="960" height="600" loading="lazy" decoding="async" class="webpexpress-processed"></picture>
                     </div>
         <div class="project-card-overlay"></div>
         <div class="project-card-content">
@@ -354,14 +342,14 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     </a>
 </article>
 <article
-    class="project-card js-tilt-card portfolio-card-pop" style="--card-idx:6;"    data-year="2025"
+    class="project-card js-tilt-card portfolio-card-pop" style="--card-idx:4;"    data-year="2025"
     data-tags="blender-3d,premiere-pro"
     data-search="experimento fenda dupla &#8211; unificação com o todo animação 3d sobre o experimento da fenda dupla unificação com o todo blender 3d, premiere pro"
     data-date="20251202"
 >
     <a href="../portfolio/experimento-fenda-dupla-unificacao-com-o-todo/" class="project-card-link">
         <div class="project-card-bg">
-                            <img src="../wp-content/uploads/2026/12/Capturar-2-960x600.png" alt="Experimento Fenda Dupla &#8211; Unificação com o Todo" loading="lazy" decoding="async">
+                                            <picture><source srcset="../wp-content/webp-express/webp-images/uploads/2026/12/Capturar-2-960x600.png.webp" type="image/webp"><img src="../wp-content/uploads/2026/12/Capturar-2-960x600.png" alt="Experimento Fenda Dupla &#8211; Unifica&#231;&#227;o com o Todo" width="960" height="600" loading="lazy" decoding="async" class="webpexpress-processed"></picture>
                     </div>
         <div class="project-card-overlay"></div>
         <div class="project-card-content">
@@ -371,14 +359,14 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     </a>
 </article>
 <article
-    class="project-card js-tilt-card portfolio-card-pop" style="--card-idx:7;"    data-year="2022"
+    class="project-card js-tilt-card portfolio-card-pop" style="--card-idx:5;"    data-year="2022"
     data-tags="after-effects,premiere-pro,videoclipe"
     data-search="videoclipes videoclipes para artistas independentes leo betsa, mario kemp, 300 faveladxs, dy fuchs premiere pro, after effects"
     data-date="20231102"
 >
     <a href="../portfolio/videoclipes/" class="project-card-link">
         <div class="project-card-bg">
-                            <img src="../wp-content/uploads/2023/11/screenshot-2026-12-02-141846-960x600.png" alt="Videoclipes" loading="lazy" decoding="async">
+                                            <picture><source srcset="../wp-content/webp-express/webp-images/uploads/2023/11/screenshot-2026-12-02-141846-960x600.png.webp" type="image/webp"><img src="../wp-content/uploads/2023/11/screenshot-2026-12-02-141846-960x600.png" alt="Videoclipes" width="960" height="600" loading="lazy" decoding="async" class="webpexpress-processed"></picture>
                     </div>
         <div class="project-card-overlay"></div>
         <div class="project-card-content">
@@ -388,19 +376,53 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     </a>
 </article>
 <article
-    class="project-card js-tilt-card portfolio-card-pop" style="--card-idx:8;"    data-year="2021"
+    class="project-card js-tilt-card portfolio-card-pop" style="--card-idx:6;"    data-year="2022"
+    data-tags=""
+    data-search="série cultural swap banking série de vídeos internos sobre a cultura da empresa swap banking premiere pro, after effects, illustrator"
+    data-date="20221211"
+>
+    <a href="../portfolio/serie-cultural-swap-banking/" class="project-card-link">
+        <div class="project-card-bg">
+                                            <picture><source srcset="../wp-content/webp-express/webp-images/uploads/2026/12/WhatsApp-Image-2026-12-11-at-15.46.29-960x600.jpeg.webp" type="image/webp"><img src="../wp-content/uploads/2026/12/WhatsApp-Image-2026-12-11-at-15.46.29-960x600.jpeg" alt="S&#233;rie Cultural SWAP Banking" width="960" height="600" loading="lazy" decoding="async" class="webpexpress-processed"></picture>
+                    </div>
+        <div class="project-card-overlay"></div>
+        <div class="project-card-content">
+            <h3 class="project-card-title">Série Cultural SWAP Banking</h3>
+                            <p class="project-card-subtitle">Série de vídeos internos sobre a cultura da empresa</p>
+                    </div>
+    </a>
+</article>
+<article
+    class="project-card js-tilt-card portfolio-card-pop" style="--card-idx:7;"    data-year="2021"
     data-tags="after-effects,animacao-2d,illustrator,marketing,premiere-pro"
     data-search="apresentação visiontech animação 2d promocional apresentando as soluções da marca 2021 "
     data-date="20211202"
 >
     <a href="../portfolio/apresentacao-visiontech/" class="project-card-link">
         <div class="project-card-bg">
-                            <img src="../wp-content/uploads/2026/12/Capturar-4-960x600.png" alt="Apresentação VisionTech" loading="lazy" decoding="async">
+                                            <picture><source srcset="../wp-content/webp-express/webp-images/uploads/2026/12/Capturar-4-960x600.png.webp" type="image/webp"><img src="../wp-content/uploads/2026/12/Capturar-4-960x600.png" alt="Apresenta&#231;&#227;o VisionTech" width="960" height="600" loading="lazy" decoding="async" class="webpexpress-processed"></picture>
                     </div>
         <div class="project-card-overlay"></div>
         <div class="project-card-content">
             <h3 class="project-card-title">Apresentação VisionTech</h3>
                             <p class="project-card-subtitle">Animação 2D promocional apresentando as soluções da marca</p>
+                    </div>
+    </a>
+</article>
+<article
+    class="project-card js-tilt-card portfolio-card-pop" style="--card-idx:8;"    data-year="2026"
+    data-tags="blender-3d,illustrator,ilustracao,photoshop"
+    data-search="capas de singles, albums &#038; eps capas para artistas musicais dj tijolo, lil sttark, engrenagem urbana, leo saud photoshop, illustrator, blender 3d"
+    data-date="20201202"
+>
+    <a href="../portfolio/capas-de-singles-albums-eps/" class="project-card-link">
+        <div class="project-card-bg">
+                                            <picture><source srcset="../wp-content/webp-express/webp-images/uploads/2026/12/Capa-Bancamp-960x600.jpg.webp" type="image/webp"><img src="../wp-content/uploads/2026/12/Capa-Bancamp-960x600.jpg" alt="Capas de Singles, Albums &amp; EPs" width="960" height="600" loading="lazy" decoding="async" class="webpexpress-processed"></picture>
+                    </div>
+        <div class="project-card-overlay"></div>
+        <div class="project-card-content">
+            <h3 class="project-card-title">Capas de Singles, Albums &#038; EPs</h3>
+                            <p class="project-card-subtitle">Capas para artistas musicais</p>
                     </div>
     </a>
 </article>
@@ -412,7 +434,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 >
     <a href="../portfolio/visualizers-musicais/" class="project-card-link">
         <div class="project-card-bg">
-                            <img src="../wp-content/uploads/2026/12/Capturar-3-960x600.png" alt="Visualizers Musicais" loading="lazy" decoding="async">
+                                            <picture><source srcset="../wp-content/webp-express/webp-images/uploads/2026/12/Capturar-3-960x600.png.webp" type="image/webp"><img src="../wp-content/uploads/2026/12/Capturar-3-960x600.png" alt="Visualizers Musicais" width="960" height="600" loading="lazy" decoding="async" class="webpexpress-processed"></picture>
                     </div>
         <div class="project-card-overlay"></div>
         <div class="project-card-content">
@@ -429,7 +451,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 >
     <a href="../portfolio/curta-empatia-acacia-filmes/" class="project-card-link">
         <div class="project-card-bg">
-                            <img src="../wp-content/uploads/2018/12/screenshot-2026-12-02-143503-960x600.png" alt="Curta &#8220;Empatia&#8221; &#8211; Acácia Filmes" loading="lazy" decoding="async">
+                                            <picture><source srcset="../wp-content/webp-express/webp-images/uploads/2018/12/screenshot-2026-12-02-143503-960x600.png.webp" type="image/webp"><img src="../wp-content/uploads/2018/12/screenshot-2026-12-02-143503-960x600.png" alt="Curta &#8220;Empatia&#8221; &#8211; Ac&#225;cia Filmes" width="960" height="600" loading="lazy" decoding="async" class="webpexpress-processed"></picture>
                     </div>
         <div class="project-card-overlay"></div>
         <div class="project-card-content">
@@ -446,7 +468,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 >
     <a href="../portfolio/documentario-infinitude/" class="project-card-link">
         <div class="project-card-bg">
-                            <img src="../wp-content/uploads/2018/12/screenshot-2026-12-02-142838-960x600.png" alt="Documentário InFinitude" loading="lazy" decoding="async">
+                                            <picture><source srcset="../wp-content/webp-express/webp-images/uploads/2018/12/screenshot-2026-12-02-142838-960x600.png.webp" type="image/webp"><img src="../wp-content/uploads/2018/12/screenshot-2026-12-02-142838-960x600.png" alt="Document&#225;rio InFinitude" width="960" height="600" loading="lazy" decoding="async" class="webpexpress-processed"></picture>
                     </div>
         <div class="project-card-overlay"></div>
         <div class="project-card-content">
@@ -578,10 +600,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <script type="speculationrules">
 {"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/fuchs-portfolio/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
 </script>
-<script id="fuchs-main-js" src="../wp-content/themes/fuchs-portfolio/assets/js/main.js?ver=3.8.2"></script>
-<script id="fuchs-custom-select-js" src="../wp-content/themes/fuchs-portfolio/assets/js/custom-select.js?ver=3.8.2"></script>
-<script id="fuchs-effects-js" src="../wp-content/themes/fuchs-portfolio/assets/js/effects.js?ver=3.8.2"></script>
-<script id="fuchs-portfolio-filter-js" src="../wp-content/themes/fuchs-portfolio/assets/js/portfolio-filter.js?ver=3.8.2"></script>
+<script id="fuchs-bundle-js" src="../wp-content/themes/fuchs-portfolio/assets/dist/main.min.js?ver=1797296718"></script>
+<script src="../wp-content/themes/fuchs-portfolio/assets/dist/portfolio-filter.min.js?ver=1797296718" defer></script>
 
 <script type="module">
 /*! This file is auto-generated */
